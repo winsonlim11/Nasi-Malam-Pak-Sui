@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Foto Menu · Pak Sui</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      background: #0b0b0b;
+      color: #f6f1e9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      width: min(620px, 100%);
+      background: linear-gradient(160deg, rgba(40,14,14,0.6), rgba(12,9,9,0.9));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 2rem;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    p.sub { color: rgba(246,241,233,0.6); font-size: 0.92rem; margin-bottom: 1.5rem; line-height: 1.5; }
+    .drop {
+      border: 2px dashed rgba(232,184,90,0.5);
+      border-radius: 18px;
+      padding: 2.4rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      background: rgba(255,255,255,0.02);
+    }
+    .drop:hover, .drop.over { background: rgba(232,184,90,0.08); border-color: #e8b85a; }
+    .drop strong { color: #f3d79b; }
+    .drop small { display: block; margin-top: 0.5rem; color: rgba(246,241,233,0.5); }
+    input[type=file] { display: none; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0.6rem;
+      margin: 1.4rem 0;
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb span {
+      position: absolute; top: 3px; left: 3px;
+      background: rgba(0,0,0,0.7); color: #f3d79b;
+      font-size: 0.7rem; padding: 1px 6px; border-radius: 6px;
+    }
+    .btn {
+      width: 100%; padding: 1rem; border: none; border-radius: 100px;
+      background: linear-gradient(120deg, #e11d24, #b31217); color: #fff;
+      font-weight: 600; font-size: 1rem; cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .status { margin-top: 1rem; font-size: 0.9rem; text-align: center; min-height: 1.3em; }
+    .ok { color: #5fd07a; }
+    .err { color: #ff6b6b; }
+    a.back { color: #e8b85a; text-decoration: none; display: inline-block; margin-top: 1.2rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Upload Foto Menu</h1>
+    <p class="sub">
+      Pilih atau seret semua foto menu ke sini (boleh jpg/png/webp).
+      Urutan foto = urutan menu di website. Setelah upload, buka
+      <a href="/" style="color:#e8b85a;">halaman utama</a> dan refresh.
+    </p>
+
+    <h2 style="font-size:1rem;margin-bottom:0.6rem;color:#f3d79b;">1. Logo restoran</h2>
+    <label class="drop" id="dropLogo" style="padding:1.4rem;">
+      <strong>Pilih file logo</strong> (1 gambar)
+      <small>Logo bulat Pak Sui</small>
+      <input type="file" id="fileLogo" accept="image/*" />
+    </label>
+    <div id="logoPreview" style="text-align:center;margin:0.8rem 0;"></div>
+    <button class="btn" id="uploadLogo" disabled style="margin-bottom:0.6rem;">Upload logo</button>
+    <div class="status" id="statusLogo"></div>
+
+    <h2 style="font-size:1rem;margin:1.8rem 0 0.6rem;color:#f3d79b;">2. Foto menu</h2>
+    <label class="drop" id="drop">
+      <strong>Klik untuk pilih foto</strong> atau seret ke sini
+      <small>Pilih semua sekaligus (Ctrl+A di jendela pilih file)</small>
+      <input type="file" id="file" accept="image/*" multiple />
+    </label>
+
+    <div class="grid" id="grid"></div>
+
+    <button class="btn" id="upload" disabled>Upload foto</button>
+    <div class="status" id="status"></div>
+
+    <a class="back" href="/">← Kembali ke website</a>
+  </div>
+
+  <script>
+    // --- logo upload ---
+    const fileLogo = document.getElementById('fileLogo');
+    const dropLogo = document.getElementById('dropLogo');
+    const logoPreview = document.getElementById('logoPreview');
+    const uploadLogo = document.getElementById('uploadLogo');
+    const statusLogo = document.getElementById('statusLogo');
+    let logoFile = null;
+    function setLogo(f) {
+      logoFile = f;
+      logoPreview.innerHTML = f ? '<img src="' + URL.createObjectURL(f) + '" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.15)">' : '';
+      uploadLogo.disabled = !f;
+    }
+    fileLogo.addEventListener('change', e => setLogo(e.target.files[0]));
+    ['dragover','dragenter'].forEach(ev => dropLogo.addEventListener(ev, e => { e.preventDefault(); dropLogo.classList.add('over'); }));
+    ['dragleave','drop'].forEach(ev => dropLogo.addEventListener(ev, e => { e.preventDefault(); dropLogo.classList.remove('over'); }));
+    dropLogo.addEventListener('drop', e => setLogo(e.dataTransfer.files[0]));
+    uploadLogo.addEventListener('click', async () => {
+      uploadLogo.disabled = true;
+      statusLogo.className = 'status';
+      statusLogo.textContent = 'Mengupload logo...';
+      try {
+        const res = await fetch('/__upload-logo', { method: 'POST', body: logoFile });
+        if (!res.ok) throw new Error(await res.text());
+        statusLogo.className = 'status ok';
+        statusLogo.textContent = '✓ Logo berhasil diupload!';
+      } catch (err) {
+        statusLogo.className = 'status err';
+        statusLogo.textContent = 'Gagal: ' + err.message;
+        uploadLogo.disabled = false;
+      }
+    });
+
+    // --- menu photos upload ---
+    const input = document.getElementById('file');
+    const drop = document.getElementById('drop');
+    const grid = document.getElementById('grid');
+    const btn = document.getElementById('upload');
+    const status = document.getElementById('status');
+    let files = [];
+
+    function setFiles(list) {
+      files = Array.from(list).filter(f => f.type.startsWith('image/'));
+      grid.innerHTML = '';
+      files.forEach((f, i) => {
+        const div = document.createElement('div');
+        div.className = 'thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(f);
+        const span = document.createElement('span');
+        span.textContent = i + 1;
+        div.appendChild(img); div.appendChild(span);
+        grid.appendChild(div);
+      });
+      btn.disabled = files.length === 0;
+      status.textContent = files.length ? files.length + ' foto siap diupload' : '';
+      status.className = 'status';
+    }
+
+    input.addEventListener('change', e => setFiles(e.target.files));
+    ['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', e => setFiles(e.dataTransfer.files));
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      let done = 0;
+      for (let i = 0; i < files.length; i++) {
+        status.className = 'status';
+        status.textContent = 'Mengupload ' + (i + 1) + ' / ' + files.length + ' ...';
+        try {
+          const res = await fetch('/__upload-menu?i=' + (i + 1), { method: 'POST', body: files[i] });
+          if (!res.ok) throw new Error(await res.text());
+          done++;
+        } catch (err) {
+          status.className = 'status err';
+          status.textContent = 'Gagal di foto ' + (i + 1) + ': ' + err.message;
+          btn.disabled = false;
+          return;
+        }
+      }
+      status.className = 'status ok';
+      status.innerHTML = '✓ ' + done + ' foto berhasil! Buka <a href="/" style="color:#e8b85a;">halaman utama</a> dan refresh.';
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

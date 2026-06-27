@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0B" />
+
+    <title>Nasi Malam Pak Sui — Indonesian Night Kitchen, Medan</title>
+    <meta
+      name="description"
+      content="Nasi Malam Pak Sui — a cinematic Indonesian night-food experience in Medan. Explore the 3D night kitchen, browse the menu, and order on GrabFood, GoFood & ShopeeFood. Open daily 11:00–23:00."
+    />
+
+    <!-- Open Graph / social preview.
+         NOTE: after deploying, set og:url and make og:image an ABSOLUTE url
+         (e.g. https://yourdomain.com/og.png) — WhatsApp/Facebook require absolute. -->
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:title" content="Nasi Malam Pak Sui — Indonesian Night Kitchen" />
+    <meta
+      property="og:description"
+      content="A cinematic interactive 3D night-food experience in Medan. Tap the glowing spots to explore the menu and order."
+    />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nasi Malam Pak Sui — Indonesian Night Kitchen, Medan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nasi Malam Pak Sui — Indonesian Night Kitchen" />
+    <meta name="twitter:description" content="A cinematic interactive 3D night-food experience in Medan." />
+    <meta name="twitter:image" content="/og.png" />
+
+    <!-- Structured data: Google rich results (hours, address, cuisine, price) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Nasi Malam Pak Sui",
+        "description": "Modern Indonesian night-food restaurant in Medan — premium street food, served warm and spicy.",
+        "image": "/og.png",
+        "servesCuisine": ["Indonesian", "Street Food"],
+        "priceRange": "Rp 50.000 – Rp 70.000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Jl. Pabrik Tenun No.6",
+          "addressLocality": "Medan",
+          "addressCountry": "ID"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 3.5952,
+          "longitude": 98.6722
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "11:00",
+            "closes": "23:00"
+          }
+        ],
+        "acceptsReservations": "False",
+        "telephone": "+62 821-6487-6909",
+        "potentialAction": {
+          "@type": "OrderAction",
+          "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+        },
+        "sameAs": [
+          "https://r.grab.com/g/6-20250824_233846_ff9b7d0915a4493ea16386c53ba536cd_MEXMPS-6-C7JGWFMZEVJEPE",
+          "https://gofood.link/a/QoQHdNh"
+        ]
+      }
+    </script>
+
+    <!-- Favicon = logo asli Pak Sui -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Fonts: Clash Display (Fontshare) for display, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
