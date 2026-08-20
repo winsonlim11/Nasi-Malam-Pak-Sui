@@ -1510,6 +1510,7 @@ h2 {
   font-weight: 600;
   font-size: 1.25rem;
   color: var(--gold-soft);
+  white-space: nowrap;
 }
 .menu-card h3 {
   font-family: var(--display);
